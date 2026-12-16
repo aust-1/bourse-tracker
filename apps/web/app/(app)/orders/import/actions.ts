@@ -1,13 +1,13 @@
 'use server';
 
-import { fetchAll } from '@bourse/db';
-import { revalidatePath } from 'next/cache';
-import { redirect } from 'next/navigation';
-import { z } from 'zod';
 import { orderKey, parseImport } from '@/lib/import';
 import { ensureInstrument } from '@/lib/instruments';
 import { dbErrorMessage } from '@/lib/orders';
 import { createClient } from '@/lib/supabase/server';
+import { fetchAll } from '@bourse/db';
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+import { z } from 'zod';
 
 const MAX_BYTES = 1_000_000;
 
@@ -127,7 +127,7 @@ export async function previewImport(_prev: ImportState, formData: FormData): Pro
       lines.push({
         ...base,
         status: 'error',
-        message: 'ISIN inconnu : ajoute d’abord le titre, ou une colonne symbole (Yahoo)',
+        message: "ISIN inconnu : ajoute d'abord le titre, ou une colonne symbole (Yahoo)",
       });
       continue;
     }
@@ -149,7 +149,7 @@ export async function previewImport(_prev: ImportState, formData: FormData): Pro
     lines.push({
       ...base,
       status: inst ? 'ok' : 'new_instrument',
-      message: inst ? undefined : 'nouveau titre, vérifié auprès de Yahoo à l’import',
+      message: inst ? undefined : "nouveau titre, vérifié auprès de Yahoo à l'import",
     });
     payload.push({
       instrumentId: inst?.id ?? null,
@@ -172,7 +172,7 @@ export async function confirmImport(_prev: ImportState, formData: FormData): Pro
   try {
     rows = payloadSchema.parse(JSON.parse(String(formData.get('payload') ?? '[]')));
   } catch {
-    return { error: 'Import invalide : recommence l’aperçu.' };
+    return { error: "Import invalide : recommence l'aperçu." };
   }
   if (rows.length === 0) return { error: 'Aucun ordre à importer.' };
 

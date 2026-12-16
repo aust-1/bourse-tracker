@@ -20,12 +20,12 @@ test('ISIN : saisie validée, éligibilité au PEA, alerte sur le tableau de bor
   await expect(section.getByTestId('pea-eligibility')).toContainText('ISIN inconnu');
 
   // clé de contrôle fausse
-  await section.getByLabel('Renseigner l’ISIN').fill('US0378331006');
+  await section.getByLabel("Renseigner l'ISIN").fill('US0378331006');
   await section.getByRole('button', { name: 'Enregistrer' }).click();
   await expect(page.locator('p[role="alert"]')).toContainText('ISIN invalide');
 
   // ISIN américain : non éligible
-  await section.getByLabel('Renseigner l’ISIN').fill('us0378331005');
+  await section.getByLabel("Renseigner l'ISIN").fill('us0378331005');
   await section.getByRole('button', { name: 'Enregistrer' }).click();
   await expect(section.getByTestId('pea-eligibility')).toContainText('non éligible au PEA');
   // un compte non administrateur ne peut plus le modifier

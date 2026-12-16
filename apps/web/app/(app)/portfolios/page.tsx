@@ -1,5 +1,3 @@
-import { buildPortfolioView, estimatePeaTax, parisDate, summarizeCash } from '@bourse/core';
-import Link from 'next/link';
 import { PortfolioForm } from '@/components/portfolio-form';
 import { loadCash } from '@/lib/cash';
 import { eur } from '@/lib/format';
@@ -7,6 +5,8 @@ import { KIND_LABELS, loadPortfolios } from '@/lib/portfolios';
 import { loadPortfolioData } from '@/lib/queries';
 import { DEFAULT_INCOME_RATE, DEFAULT_SOCIAL_RATE } from '@/lib/settings';
 import { createClient } from '@/lib/supabase/server';
+import { buildPortfolioView, estimatePeaTax, parisDate, summarizeCash } from '@bourse/core';
+import Link from 'next/link';
 import { deletePortfolio } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -117,15 +117,15 @@ export default async function PortfoliosPage() {
                   clôture le plan
                 </span>
               )}{' '}
-              <span className="text-slate-500">({tax.ageYears} an(s) d’ancienneté)</span>
+              <span className="text-slate-500">({tax.ageYears} an(s) d'ancienneté)</span>
             </p>
           ) : (
             <p className="text-slate-500">
-              Date d’ouverture inconnue :{' '}
+              Date d'ouverture inconnue :{' '}
               <Link href={`/portfolios/${p.id}`} className="underline">
                 renseigne-la
               </Link>{' '}
-              pour suivre l’ancienneté.
+              pour suivre l'ancienneté.
             </p>
           )}
           {hasDeposits ? (
@@ -151,11 +151,11 @@ export default async function PortfoliosPage() {
             </dl>
           ) : (
             <p className="text-slate-500">
-              Enregistre tes versements (page Mouvements) pour estimer l’impôt d’un retrait.
+              Enregistre tes versements (page Mouvements) pour estimer l'impôt d'un retrait.
             </p>
           )}
           <p className="text-xs text-slate-500">
-            Estimation d’un retrait total aujourd’hui : plus-value = valeur − versements nets ;
+            Estimation d'un retrait total aujourd'hui : plus-value = valeur - versements nets ;
             prélèvements sociaux{tax.matured ? '' : ' + impôt sur le revenu (avant 5 ans)'}. Taux
             réglables dans les Réglages.
           </p>

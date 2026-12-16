@@ -45,7 +45,7 @@ export function SplitsSection({
       )}
       {splits.length > 0 && (
         <p className="text-xs text-slate-500">
-          Les ordres antérieurs sont convertis en titres d’après la division pour la position, le
+          Les ordres antérieurs sont convertis en titres d'après la division pour la position, le
           PRU et les courbes (les cours de Yahoo sont ajustés de la même façon).
         </p>
       )}
@@ -55,7 +55,7 @@ export function SplitsSection({
           className="flex flex-wrap items-end gap-3 text-sm"
         >
           <label className="flex flex-col gap-1">
-            Date d’effet
+            Date d'effet
             <input type="date" name="effectiveOn" required className="input" />
           </label>
           <label className="flex flex-col gap-1">

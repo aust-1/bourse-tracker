@@ -51,7 +51,7 @@ test('répartition par ligne et par type, liquidités comprises', async ({ page 
   const byLine = page.getByRole('list', { name: 'Par ligne' });
   await expect(byLine.getByRole('listitem')).toHaveCount(3);
   await expect(byLine.getByRole('listitem').first()).toContainText('60 %');
-  const byType = page.getByRole('list', { name: 'Par type d’actif' });
+  const byType = page.getByRole('list', { name: "Par type d'actif" });
   await expect(byType).toContainText('ETF');
   await expect(byType).toContainText('Actions');
   await expect(byType).toContainText('Liquidités');

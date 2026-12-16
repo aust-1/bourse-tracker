@@ -8,12 +8,12 @@ const form = (v: Record<string, string>) => {
 };
 
 describe('parsePortfolioForm', () => {
-  it('accepte un PEA avec date d’ouverture', () => {
+  it("accepte un PEA avec date d'ouverture", () => {
     expect(
       parsePortfolioForm(form({ name: ' Mon PEA ', kind: 'pea', openedOn: '2019-03-01' })).data,
     ).toEqual({ name: 'Mon PEA', kind: 'pea', openedOn: '2019-03-01' });
   });
-  it('date d’ouverture facultative', () => {
+  it("date d'ouverture facultative", () => {
     expect(
       parsePortfolioForm(form({ name: 'CTO', kind: 'cto', openedOn: '' })).data?.openedOn,
     ).toBe(null);
@@ -26,14 +26,14 @@ describe('parsePortfolioForm', () => {
     expect(parsePortfolioForm(form(v)).error).toContain(message);
   });
 
-  describe('date d’ouverture du jour à Paris', () => {
+  describe("date d'ouverture du jour à Paris", () => {
     afterEach(() => {
       vi.useRealTimers();
     });
 
     it.each([
-      ['heure d’hiver', '2026-01-15T00:30:00+01:00', '2026-01-15'],
-      ['heure d’été', '2026-07-15T00:30:00+02:00', '2026-07-15'],
+      ["heure d'hiver", '2026-01-15T00:30:00+01:00', '2026-01-15'],
+      ["heure d'été", '2026-07-15T00:30:00+02:00', '2026-07-15'],
     ])('accepte la date de Paris à 00:30 (%s)', (_label, now, day) => {
       vi.useFakeTimers();
       vi.setSystemTime(new Date(now));
@@ -42,7 +42,7 @@ describe('parsePortfolioForm', () => {
       ).toBe(day);
     });
 
-    it('refuse le lendemain à Paris pendant que l’UTC est encore la veille', () => {
+    it("refuse le lendemain à Paris pendant que l'UTC est encore la veille", () => {
       vi.useFakeTimers();
       vi.setSystemTime(new Date('2026-01-15T00:30:00+01:00'));
       expect(

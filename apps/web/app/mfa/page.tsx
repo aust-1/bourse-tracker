@@ -1,9 +1,9 @@
 'use client';
 
-import { useSearchParams } from 'next/navigation';
-import { Suspense, useState, useTransition } from 'react';
 import { safeNext } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/browser';
+import { useSearchParams } from 'next/navigation';
+import { Suspense, useState, useTransition } from 'react';
 import { signOut } from '../login/actions';
 
 function MfaForm() {
@@ -37,7 +37,7 @@ function MfaForm() {
   return (
     <form action={submit} className="flex flex-col gap-3">
       <label className="flex flex-col gap-1 text-sm">
-        Code à 6 chiffres de ton application d’authentification
+        Code à 6 chiffres de ton application d'authentification
         <input
           name="code"
           inputMode="numeric"

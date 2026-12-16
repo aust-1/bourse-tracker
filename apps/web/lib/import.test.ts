@@ -51,7 +51,7 @@ describe('mapColumns', () => {
   it('en-têtes de courtier (accents, casse, ponctuation)', () => {
     expect(
       mapColumns([
-        'Date d’exécution',
+        "Date d'exécution",
         'Code ISIN',
         'Libellé',
         'Opération',

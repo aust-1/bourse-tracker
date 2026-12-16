@@ -115,7 +115,7 @@ describe('ntfy et Telegram', () => {
     });
   });
 
-  it('Telegram : robot de l’instance, identifiant du compte', async () => {
+  it("Telegram : robot de l'instance, identifiant du compte", async () => {
     const fetch = vi.fn(async (_u: string | URL | Request, _i?: RequestInit) => ok());
     const n = new Notifier({
       resendApiKey: null,

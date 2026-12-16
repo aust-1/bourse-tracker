@@ -1,8 +1,9 @@
 'use client';
 
-import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { allocation } from '@/lib/allocation';
 import { dateTime, eur, num } from '@/lib/format';
+import { loadQuotes, toQuoteRow } from '@/lib/queries';
+import { createClient } from '@/lib/supabase/browser';
 import {
   buildPortfolioView,
   peaEligibility,
@@ -11,9 +12,8 @@ import {
   type OrderRow,
   type QuoteRow,
 } from '@bourse/core';
-import { allocation } from '@/lib/allocation';
-import { loadQuotes, toQuoteRow } from '@/lib/queries';
-import { createClient } from '@/lib/supabase/browser';
+import Link from 'next/link';
+import { useEffect, useMemo, useState } from 'react';
 import { AllocationBars } from './allocation-bars';
 import { Pl } from './pl';
 
@@ -269,7 +269,7 @@ export function LiveDashboard(props: {
       {split.byLine.length > 0 && (
         <section className="card grid gap-6 md:grid-cols-2" aria-label="Répartition">
           <AllocationBars title="Par ligne" slices={split.byLine} />
-          <AllocationBars title="Par type d’actif" slices={split.byType} />
+          <AllocationBars title="Par type d'actif" slices={split.byType} />
         </section>
       )}
 

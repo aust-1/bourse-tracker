@@ -1,8 +1,8 @@
 'use server';
 
-import { redirect } from 'next/navigation';
 import { MIN_PASSWORD } from '@/lib/signup';
 import { createClient } from '@/lib/supabase/server';
+import { redirect } from 'next/navigation';
 
 export interface SignUpState {
   error?: string;
@@ -10,7 +10,7 @@ export interface SignUpState {
   email?: string;
 }
 
-const INVALID = 'Ce lien d’invitation est invalide, expiré ou déjà utilisé.';
+const INVALID = "Ce lien d'invitation est invalide, expiré ou déjà utilisé.";
 
 /** Crée le compte ; la base refuse l'inscription si le code d'invitation n'est plus valable. */
 export async function signUp(
@@ -43,7 +43,7 @@ export async function signUp(
     return { error: INVALID, email };
   }
   if (!data.session) {
-    return { message: 'Compte créé : confirme ton adresse avec l’email reçu, puis connecte-toi.' };
+    return { message: "Compte créé : confirme ton adresse avec l'email reçu, puis connecte-toi." };
   }
   redirect('/');
 }

@@ -1,4 +1,3 @@
-import { capStatus, parisDate, summarizeCash } from '@bourse/core';
 import { CapGauge } from '@/components/cap-gauge';
 import { CashForm } from '@/components/cash-form';
 import { Pl } from '@/components/pl';
@@ -7,6 +6,7 @@ import { eur } from '@/lib/format';
 import { portfolioScope } from '@/lib/portfolios';
 import { loadPortfolioData } from '@/lib/queries';
 import { createClient } from '@/lib/supabase/server';
+import { capStatus, parisDate, summarizeCash } from '@bourse/core';
 import { deleteMovement } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -85,7 +85,7 @@ export default async function CashPage() {
           {hasPea && <CapGauge label="PEA" status={caps.pea} />}
           {hasPme && <CapGauge label="PEA + PEA-PME" status={caps.combined} />}
           <p className="text-xs text-slate-500">
-            Versements cumulés depuis l’ouverture ; les retraits ne reconstituent pas le plafond.
+            Versements cumulés depuis l'ouverture ; les retraits ne reconstituent pas le plafond.
           </p>
         </section>
       )}

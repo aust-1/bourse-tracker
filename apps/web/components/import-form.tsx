@@ -1,6 +1,5 @@
 'use client';
 
-import { useActionState } from 'react';
 import {
   confirmImport,
   previewImport,
@@ -8,6 +7,7 @@ import {
   type PreviewLine,
 } from '@/app/(app)/orders/import/actions';
 import { dateTime, eur, num } from '@/lib/format';
+import { useActionState } from 'react';
 
 const STATUS: Record<PreviewLine['status'], string> = {
   ok: 'À importer',
@@ -60,7 +60,7 @@ export function ImportForm({
         )}
         <p className="text-xs text-slate-500">
           Colonnes reconnues : date, symbole (Yahoo) ou ISIN, sens (achat / vente), quantité, prix,
-          frais, note, portefeuille. Le format de l’export de l’application est accepté tel quel.
+          frais, note, portefeuille. Le format de l'export de l'application est accepté tel quel.
         </p>
         {preview.error && (
           <p role="alert" className="text-sm text-red-600">
@@ -75,7 +75,7 @@ export function ImportForm({
       {lines.length > 0 && (
         <>
           <div className="card overflow-x-auto p-0">
-            <table className="w-full text-sm" aria-label="Aperçu de l’import">
+            <table className="w-full text-sm" aria-label="Aperçu de l'import">
               <thead className="border-b border-slate-200 dark:border-slate-800">
                 <tr>
                   <th className="th">Ligne</th>
@@ -135,7 +135,7 @@ export function ImportForm({
             </button>
             <span className="text-xs text-slate-500">
               Les lignes en erreur et les doublons sont ignorés. Tout ou rien : si un ordre est
-              refusé (vente à découvert…), aucun n’est ajouté.
+              refusé (vente à découvert…), aucun n'est ajouté.
             </span>
           </form>
           {result.error && (

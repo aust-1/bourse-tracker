@@ -1,10 +1,10 @@
 'use client';
 
-import { useActionState, useState, useTransition } from 'react';
 import { saveSettings, sendTest, type SettingsState } from '@/app/(app)/settings/actions';
-import type { Channel } from '@bourse/providers';
 import { BENCHMARK_SUGGESTIONS } from '@/lib/benchmark-suggestions';
 import { SUMMARY_MAX, SUMMARY_MIN } from '@/lib/settings';
+import type { Channel } from '@bourse/providers';
+import { useActionState, useState, useTransition } from 'react';
 
 export interface SettingsValues {
   discordWebhookUrl: string;
@@ -92,7 +92,7 @@ export function SettingsForm({
             className="input"
           />
           <span className="text-xs text-slate-500">
-            Installe l’application ntfy et abonne-toi à ce sujet. Quiconque connaît le nom lit les
+            Installe l'application ntfy et abonne-toi à ce sujet. Quiconque connaît le nom lit les
             messages : choisis-le long et aléatoire.
           </span>
         </label>
@@ -108,7 +108,7 @@ export function SettingsForm({
               className="input"
             />
             <span className="text-xs text-slate-500">
-              Écris d’abord au robot de l’instance, puis demande ton identifiant à @userinfobot.
+              Écris d'abord au robot de l'instance, puis demande ton identifiant à @userinfobot.
             </span>
           </label>
         )}
@@ -152,7 +152,7 @@ export function SettingsForm({
             </select>
           </label>
           <span className="text-xs text-slate-500">
-            Envoyé le dernier jour de bourse de la semaine ou du mois, à l’heure du résumé : gain
+            Envoyé le dernier jour de bourse de la semaine ou du mois, à l'heure du résumé : gain
             hors apports, rendement, meilleure et pire ligne, alertes.
           </span>
         </fieldset>
