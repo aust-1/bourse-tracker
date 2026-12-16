@@ -64,7 +64,7 @@ test('historique sans ordre', async ({ page }) => {
   await expect(page.getByText('Aucun ordre')).toBeVisible();
 });
 
-test('historique en cours de chargement : le worker n’a pas encore rempli les clôtures', async ({
+test("historique en cours de chargement : le worker n'a pas encore rempli les clôtures", async ({
   page,
 }) => {
   const { userId, instrumentId } = await resetData();

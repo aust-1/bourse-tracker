@@ -22,7 +22,7 @@ test("division saisie par l'administrateur : position convertie, vente des nouve
   await expect(position.getByText('500,00 €')).toBeVisible(); // PRU avant division
 
   const splits = page.getByRole('region', { name: 'Divisions' });
-  await splits.getByLabel('Date d’effet').fill('2026-06-01');
+  await splits.getByLabel("Date d'effet").fill('2026-06-01');
   await splits.getByLabel('Nouveaux titres').fill('10');
   await splits.getByRole('button', { name: 'Ajouter la division' }).click();
   await expect(splits.getByText('1 ancien → 10 nouveaux')).toBeVisible();

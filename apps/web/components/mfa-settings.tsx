@@ -1,7 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useState, useTransition } from 'react';
 import { createClient } from '@/lib/supabase/browser';
+import { useCallback, useEffect, useState, useTransition } from 'react';
 
 type State =
   | { kind: 'loading' }
@@ -59,7 +59,7 @@ export function MfaSettings() {
         code,
       });
       if (error) {
-        setMessage({ error: true, text: 'Code incorrect : vérifie l’heure de ton téléphone.' });
+        setMessage({ error: true, text: "Code incorrect : vérifie l'heure de ton téléphone." });
         return;
       }
       setMessage({ error: false, text: 'Double authentification activée.' });

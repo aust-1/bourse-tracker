@@ -1,9 +1,9 @@
 import type { AlertType } from '@bourse/core';
+import type { Delivery, Message } from '@bourse/providers';
 import { describe, expect, it, vi } from 'vitest';
 import { evaluateAlerts } from './alerts';
 import { silentLogger } from './log';
 import { MemoryStore } from './memory-store';
-import type { Delivery, Message } from '@bourse/providers';
 import type { FreshQuote } from './poll';
 
 const inSession = new Date('2026-09-25T10:00:00Z');
@@ -290,7 +290,7 @@ describe('alertes enrichies', () => {
       expect(store.alerts[0]!.referenceValue ?? null).toBe(null);
     });
 
-    it('portefeuille : sans aucune cote du jour, pas d’évaluation', async () => {
+    it("portefeuille : sans aucune cote du jour, pas d'évaluation", async () => {
       const store = setup('portfolio_value_below', 1500);
       store.alerts[0]!.instrumentId = null;
       store.orders = [

@@ -1,7 +1,7 @@
 'use client';
 
-import { useActionState, useState } from 'react';
 import { addMovement, type CashFormState } from '@/app/(app)/cash/actions';
+import { useActionState, useState } from 'react';
 
 const KINDS = [
   { value: 'deposit', label: 'Versement' },
@@ -117,7 +117,7 @@ export function CashForm({
           role="alert"
           className="flex flex-col gap-2 text-sm text-amber-700 dark:text-amber-400"
         >
-          <p className="font-medium">Avant d’enregistrer ce mouvement :</p>
+          <p className="font-medium">Avant d'enregistrer ce mouvement :</p>
           <ul className="list-disc pl-5">
             {state.warnings.map((w) => (
               <li key={w}>{w}</li>

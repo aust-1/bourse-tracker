@@ -50,7 +50,7 @@ describe('peaMovementWarnings', () => {
     expect(messages({ kind: 'withdrawal' })).toEqual([]);
   });
 
-  it('retrait, date d’ouverture inconnue : avertissement', () => {
+  it("retrait, date d'ouverture inconnue : avertissement", () => {
     const w = messages({ kind: 'withdrawal', portfolio: { kind: 'pea', openedOn: null } });
     expect(w.map((x) => x.code)).toEqual(['unknown_opening']);
   });

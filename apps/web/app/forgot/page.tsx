@@ -15,12 +15,12 @@ export default function ForgotPage() {
       {state.sent ? (
         <p role="status" className="text-sm">
           Si un compte existe pour cette adresse, un lien pour choisir un nouveau mot de passe vient
-          d’y être envoyé. Ouvre-le dans ce navigateur.
+          d'y être envoyé. Ouvre-le dans ce navigateur.
         </p>
       ) : (
         <form action={action} className="flex flex-col gap-3">
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Indique l’adresse de ton compte : tu recevras un lien pour choisir un nouveau mot de
+            Indique l'adresse de ton compte : tu recevras un lien pour choisir un nouveau mot de
             passe.
           </p>
           <input

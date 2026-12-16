@@ -80,7 +80,7 @@ export class HistoryJob {
         this.backfilled.set(inst.id, first);
       } catch (e) {
         // on retentera au cycle suivant (l'instrument n'est pas marqué comme rempli)
-        log.warn('remplissage de l’historique en échec', { symbol: inst.symbol, error: String(e) });
+        log.warn("remplissage de l'historique en échec", { symbol: inst.symbol, error: String(e) });
       }
     }
   }
@@ -98,7 +98,7 @@ export class HistoryJob {
         if (!(await store.getFirstOrderDate(inst.id))) continue;
         await this.fetchAndStore(inst.id, inst.symbol, '1mo', now);
       } catch (e) {
-        log.warn('rafraîchissement de l’historique en échec', {
+        log.warn("rafraîchissement de l'historique en échec", {
           symbol: inst.symbol,
           error: String(e),
         });

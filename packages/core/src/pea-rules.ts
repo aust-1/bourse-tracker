@@ -1,5 +1,5 @@
-import { fmtEur } from './describe';
 import { capStatus, PEA_CAP, PEA_PME_COMBINED_CAP, type CashKind } from './cash';
+import { fmtEur } from './describe';
 import { estimatePeaTax } from './tax';
 
 export type EnvelopeKind = 'pea' | 'pea_pme' | 'cto';
@@ -59,7 +59,7 @@ export function peaMovementWarnings(m: MovementCheck): MovementWarning[] {
       warnings.push({
         code: 'unknown_opening',
         message:
-          'Date d’ouverture du plan inconnue : un retrait avant 5 ans entraîne la clôture du plan. Renseigne-la dans Portefeuilles.',
+          "Date d'ouverture du plan inconnue : un retrait avant 5 ans entraîne la clôture du plan. Renseigne-la dans Portefeuilles.",
       });
     } else {
       const { maturityOn, matured } = estimatePeaTax({

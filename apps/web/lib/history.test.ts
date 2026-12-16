@@ -1,6 +1,6 @@
+import type { OrderRow, QuoteRow } from '@bourse/core';
 import { describe, expect, it } from 'vitest';
 import { buildHistory, incomeFlows, periodStats, rangeStart } from './history';
-import type { OrderRow, QuoteRow } from '@bourse/core';
 
 const order = (
   id: string,
@@ -144,7 +144,7 @@ describe('periodStats : TWR et TRI', () => {
     income: 0,
   });
 
-  it('TWR insensible à un apport ; TRI absent sur moins d’un an', () => {
+  it("TWR insensible à un apport ; TRI absent sur moins d'un an", () => {
     const snaps = [
       snap('2026-09-01', 1000, 1000),
       snap('2026-09-02', 1100, 1000),
@@ -156,7 +156,7 @@ describe('periodStats : TWR et TRI', () => {
     expect(s.xirrPct).toBeNull();
   });
 
-  it('TRI annualisé sur plus d’un an', () => {
+  it("TRI annualisé sur plus d'un an", () => {
     const snaps = [snap('2025-01-01', 1000, 1000), snap('2026-01-01', 1100, 1000)];
     expect(periodStats(snaps, 'all', '2026-01-01')!.xirrPct).toBeCloseTo(10, 3);
   });

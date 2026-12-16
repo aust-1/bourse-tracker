@@ -1,6 +1,6 @@
-import Link from 'next/link';
 import { SignUpForm } from '@/components/signup-form';
 import { createClient } from '@/lib/supabase/server';
+import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,12 +28,12 @@ export default async function SignUpPage({
         </>
       ) : (
         <p role="alert" className="text-sm text-red-600">
-          Ce lien d’invitation est invalide, expiré ou déjà utilisé. Demande un nouveau lien à la
-          personne qui t’a invité.
+          Ce lien d'invitation est invalide, expiré ou déjà utilisé. Demande un nouveau lien à la
+          personne qui t'a invité.
         </p>
       )}
       <Link href="/login" className="text-sm underline">
-        J’ai déjà un compte
+        J'ai déjà un compte
       </Link>
     </main>
   );

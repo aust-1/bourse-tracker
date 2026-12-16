@@ -29,7 +29,7 @@ test('import CSV : aperçu (doublon, erreur), import, puis refus global en cas d
   await page.getByLabel('ou colle son contenu').fill(csv);
   await page.getByRole('button', { name: 'Aperçu' }).click();
 
-  const table = page.getByRole('table', { name: 'Aperçu de l’import' });
+  const table = page.getByRole('table', { name: "Aperçu de l'import" });
   await expect(table.getByRole('row')).toHaveCount(4);
   await expect(table.getByRole('row', { name: /^2 / })).toContainText('Doublon');
   await expect(table.getByRole('row', { name: /^3 / })).toContainText('À importer');

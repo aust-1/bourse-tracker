@@ -11,7 +11,7 @@ export default async function ImportPage() {
     <div className="flex flex-col gap-4">
       <h1 className="text-2xl font-semibold">Importer des ordres</h1>
       <p className="text-sm text-slate-600 dark:text-slate-400">
-        Depuis l’export CSV de l’application ou d’un courtier. Un aperçu montre chaque ligne avant
+        Depuis l'export CSV de l'application ou d'un courtier. Un aperçu montre chaque ligne avant
         tout ajout.
       </p>
       <ImportForm

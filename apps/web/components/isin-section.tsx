@@ -1,5 +1,5 @@
-import { peaEligibility } from '@bourse/core';
 import { changeSymbol, saveIsin } from '@/app/(app)/instruments/[id]/actions';
+import { peaEligibility } from '@bourse/core';
 
 /** ISIN du titre et indice d'éligibilité au PEA. */
 export function IsinSection({
@@ -25,25 +25,25 @@ export function IsinSection({
       <p data-testid="pea-eligibility">
         {eligibility === 'outside_eea' && (
           <span className="text-red-600">
-            ⚠ Émetteur hors de l’EEE : titre non éligible au PEA.
+            ⚠ Émetteur hors de l'EEE : titre non éligible au PEA.
           </span>
         )}
         {eligibility === 'eea' && (
           <span className="text-emerald-600 dark:text-emerald-400">
-            Émetteur de l’EEE : éligible au PEA en principe (un ETF doit investir au moins 75 % en
+            Émetteur de l'EEE : éligible au PEA en principe (un ETF doit investir au moins 75 % en
             actions européennes, à vérifier auprès du courtier).
           </span>
         )}
         {eligibility === 'unknown' && (
           <span className="text-slate-500">
-            ISIN inconnu : renseigne-le pour vérifier l’éligibilité au PEA.
+            ISIN inconnu : renseigne-le pour vérifier l'éligibilité au PEA.
           </span>
         )}
       </p>
       {canEdit && (
         <form action={saveIsin.bind(null, instrumentId)} className="flex flex-wrap items-end gap-2">
           <label className="flex flex-col gap-1">
-            {isin ? 'Corriger l’ISIN' : 'Renseigner l’ISIN'}
+            {isin ? "Corriger l'ISIN" : "Renseigner l'ISIN"}
             <input
               name="isin"
               defaultValue={isin ?? ''}

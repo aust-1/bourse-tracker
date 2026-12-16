@@ -1,8 +1,8 @@
 // Test d'intégration : nécessite `supabase start` (lancer avec INTEGRATION=1)
-import { createClient } from '@supabase/supabase-js';
-import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Database } from '@bourse/db';
 import { Notifier, type Quote } from '@bourse/providers';
+import { createClient } from '@supabase/supabase-js';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { SERVICE_ROLE_KEY, SUPABASE_URL } from '../../../e2e/env';
 import { ensureUser } from '../../../e2e/users';
 import { evaluateAlerts } from './alerts';
@@ -299,7 +299,7 @@ describe.skipIf(!process.env.INTEGRATION)('SupabaseStore + pollCycle (base local
     }
   });
 
-  it('splits : ordres antérieurs convertis en titres d’après la division', async () => {
+  it("splits : ordres antérieurs convertis en titres d'après la division", async () => {
     const store = new SupabaseStore(db);
     const before = await store.getOrders(userId, instrumentId);
     const split = await db

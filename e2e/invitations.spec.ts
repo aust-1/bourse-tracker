@@ -16,7 +16,7 @@ test("invitation : l'administrateur crée un lien, l'invité s'inscrit et ne voi
   await login(page);
   await page.getByRole('link', { name: 'Comptes' }).click();
   await page.getByLabel('Pour qui ? (facultatif)').fill('Camille');
-  await page.getByRole('button', { name: 'Créer un lien d’invitation' }).click();
+  await page.getByRole('button', { name: "Créer un lien d'invitation" }).click();
   await expect(page.getByText('En attente')).toBeVisible();
   const url = await page.getByLabel('Lien').inputValue();
   expect(url).toMatch(/\/signup\?code=[0-9a-f]{32}$/);

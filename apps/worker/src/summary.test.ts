@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
 import type { Delivery, Message } from '@bourse/providers';
+import { describe, expect, it, vi } from 'vitest';
 import { silentLogger } from './log';
 import { MemoryStore } from './memory-store';
 import { sendDailySummaries, summaryMessage, timeToMinutes } from './summary';
@@ -77,7 +77,7 @@ describe('timeToMinutes', () => {
 });
 
 describe('sendDailySummaries', () => {
-  it('envoie le résumé après l’heure choisie et le consigne', async () => {
+  it("envoie le résumé après l'heure choisie et le consigne", async () => {
     const store = setup();
     const notifier = notifierReturning({ discord: 'sent' });
     const r = await sendDailySummaries({ store, notifier, log: silentLogger, now: after });
@@ -101,7 +101,7 @@ describe('sendDailySummaries', () => {
     expect(notifier.notify).toHaveBeenCalledTimes(1);
   });
 
-  it('pas avant l’heure choisie', async () => {
+  it("pas avant l'heure choisie", async () => {
     const store = setup();
     const notifier = notifierReturning({ discord: 'sent' });
     await sendDailySummaries({ store, notifier, log: silentLogger, now: before });
@@ -154,7 +154,7 @@ describe('sendDailySummaries', () => {
     expect(store.summariesSent).toHaveLength(1);
   });
 
-  it('liste les alertes déclenchées aujourd’hui', async () => {
+  it("liste les alertes déclenchées aujourd'hui", async () => {
     const store = setup();
     store.alertEvents = [
       {
@@ -177,7 +177,7 @@ describe('sendDailySummaries', () => {
     const notifier = notifierReturning({ discord: 'sent' });
     await sendDailySummaries({ store, notifier, log: silentLogger, now: after });
     const body = norm(notifier.notify.mock.calls[0]![2].body);
-    expect(body).toContain('Alertes déclenchées aujourd’hui : 1');
+    expect(body).toContain("Alertes déclenchées aujourd'hui : 1");
     expect(body).toContain('• World : cours ≥ 105,00 €');
     expect(body).not.toContain('Ancienne');
   });

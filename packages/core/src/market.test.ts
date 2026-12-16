@@ -1,21 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import {
-  isLastTradingDayOf,
-  nextTradingDay,
-  previousPeriodEnd,
-  previousTradingDay,
   closeMinutes,
   easterSunday,
   euronextHolidays,
   isCurrentSessionQuote,
-  isTradingDay,
+  isLastTradingDayOf,
   isMarketOpen,
   isPollingWindow,
+  isTradingDay,
   isWorkWindow,
+  nextTradingDay,
   parisDate,
   parisDayStart,
   parisLocalToDate,
   parisMinutes,
+  previousPeriodEnd,
+  previousTradingDay,
   toParisLocal,
 } from './market';
 
@@ -148,17 +148,17 @@ describe('fins de période', () => {
 describe('isCurrentSessionQuote', () => {
   // vendredi 25 septembre 2026 (heure d'été : Paris = UTC+2)
   const at = (iso: string) => new Date(iso);
-  it('cote de la séance du jour, après l’ouverture', () => {
+  it("cote de la séance du jour, après l'ouverture", () => {
     expect(isCurrentSessionQuote(at('2026-09-25T07:00:00Z'), at('2026-09-25T08:00:00Z'))).toBe(
       true,
     );
   });
-  it('avant l’ouverture (08:55) : la cote est celle de la veille', () => {
+  it("avant l'ouverture (08:55) : la cote est celle de la veille", () => {
     expect(isCurrentSessionQuote(at('2026-09-24T15:30:00Z'), at('2026-09-25T06:56:00Z'))).toBe(
       false,
     );
   });
-  it('cote datée d’avant 09:00 le jour même : pas encore la séance', () => {
+  it("cote datée d'avant 09:00 le jour même : pas encore la séance", () => {
     expect(isCurrentSessionQuote(at('2026-09-25T06:58:00Z'), at('2026-09-25T07:05:00Z'))).toBe(
       false,
     );

@@ -3,10 +3,10 @@ import {
   describeCondition,
   fmtEur,
   fmtPct,
+  isWorkWindow,
   parisDate,
   parisDayStart,
   parisMinutes,
-  isWorkWindow,
   type PortfolioView,
 } from '@bourse/core';
 import { ALL_CHANNELS, allFailed, type Message, type Notifier } from '@bourse/providers';
@@ -51,8 +51,8 @@ export function summaryMessage(
 
   lines.push(
     events.length === 0
-      ? 'Aucune alerte déclenchée aujourd’hui.'
-      : `Alertes déclenchées aujourd’hui : ${events.length}`,
+      ? "Aucune alerte déclenchée aujourd'hui."
+      : `Alertes déclenchées aujourd'hui : ${events.length}`,
     ...events.map((e) => `• ${e.instrumentName} : ${describeCondition(e.type, e.threshold)}`),
   );
 

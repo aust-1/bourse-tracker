@@ -8,12 +8,12 @@ const form = (v: Record<string, string>) => {
 };
 
 describe('parsePortfolioForm', () => {
-  it('accepte un PEA avec date d’ouverture', () => {
+  it("accepte un PEA avec date d'ouverture", () => {
     expect(
       parsePortfolioForm(form({ name: ' Mon PEA ', kind: 'pea', openedOn: '2019-03-01' })).data,
     ).toEqual({ name: 'Mon PEA', kind: 'pea', openedOn: '2019-03-01' });
   });
-  it('date d’ouverture facultative', () => {
+  it("date d'ouverture facultative", () => {
     expect(
       parsePortfolioForm(form({ name: 'CTO', kind: 'cto', openedOn: '' })).data?.openedOn,
     ).toBe(null);

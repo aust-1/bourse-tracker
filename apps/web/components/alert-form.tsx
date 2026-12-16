@@ -1,11 +1,11 @@
 'use client';
 
-import { isPortfolioAlert, type AlertType } from '@bourse/core';
-import Link from 'next/link';
-import { useActionState, useState } from 'react';
 import { createAlert, type AlertFormState } from '@/app/(app)/alerts/actions';
 import { ALERT_TYPES, alertTypeInfo, CHANNELS, REARM_CHOICES, type Channel } from '@/lib/alerts';
 import { CHANNEL_NAMES } from '@/lib/settings';
+import { isPortfolioAlert, type AlertType } from '@bourse/core';
+import Link from 'next/link';
+import { useActionState, useState } from 'react';
 import { InstrumentPicker } from './instrument-picker';
 
 export type ChannelStatus = Record<Channel, boolean>;
@@ -65,7 +65,7 @@ export function AlertForm({
         />
         {type === 'drawdown_from_high' && (
           <span className="text-xs text-slate-500">
-            Le plus haut est suivi à partir de la création de l’alerte (cours de séance).
+            Le plus haut est suivi à partir de la création de l'alerte (cours de séance).
           </span>
         )}
       </label>
@@ -87,7 +87,7 @@ export function AlertForm({
           ))}
         </select>
         <span id="alert-rearm-hint" className="text-xs text-slate-500">
-          Une fois le délai écoulé, l’alerte se réarme dès que la condition n’est plus remplie.
+          Une fois le délai écoulé, l'alerte se réarme dès que la condition n'est plus remplie.
         </span>
       </div>
 

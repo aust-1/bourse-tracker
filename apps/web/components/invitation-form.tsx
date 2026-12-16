@@ -1,7 +1,7 @@
 'use client';
 
-import { useActionState, useState } from 'react';
 import { createInvitation, type InvitationState } from '@/app/(app)/invitations/actions';
+import { useActionState, useState } from 'react';
 
 export function InvitationForm() {
   const [state, action, pending] = useActionState<InvitationState, FormData>(createInvitation, {});
@@ -12,7 +12,7 @@ export function InvitationForm() {
         <input name="note" maxLength={100} placeholder="ex. Camille" className="input" />
       </label>
       <button disabled={pending} className="btn-primary">
-        {pending ? 'Création…' : 'Créer un lien d’invitation'}
+        {pending ? 'Création…' : "Créer un lien d'invitation"}
       </button>
       {state.error && (
         <p role="alert" className="w-full text-sm text-red-600">

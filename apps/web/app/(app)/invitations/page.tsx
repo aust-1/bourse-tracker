@@ -1,8 +1,8 @@
-import { headers } from 'next/headers';
-import { notFound } from 'next/navigation';
 import { CopyLink, InvitationForm } from '@/components/invitation-form';
 import { dateTime } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
+import { headers } from 'next/headers';
+import { notFound } from 'next/navigation';
 import { revokeInvitation, setAccountDisabled } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -127,7 +127,7 @@ export default async function InvitationsPage() {
                       <span className="text-amber-600 dark:text-amber-400">
                         En attente
                         <div className="text-xs text-slate-500">
-                          jusqu’au {dateTime(i.expires_at)}
+                          jusqu'au {dateTime(i.expires_at)}
                         </div>
                       </span>
                     )}
